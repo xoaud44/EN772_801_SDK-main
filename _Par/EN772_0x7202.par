@@ -1,0 +1,489 @@
+*	CSTM
+*	---------------　SYSTEM　---------------	1	0	-
+#	MIPI_TIMING	1	0	-
+2	UpLVDS_CKDLY	1	0	 MIPI & LVDS Input Clock Delay Adjust (0x0 ~ 0xf) <Not be saved>
+3	UpLDIDLY0	1	0	 MIPI & LVDS Channel 0 Delay Adjust (0x0~0xf) <Not be saved>
+4	UpLDIDLY1	1	0	 MIPI & LVDS Channel 1 Delay Adjust (0x0~0xf) <Not be saved>
+5	UpLDIDLY2	1	0	 MIPI & LVDS Channel 2 Delay Adjust (0x0~0xf) <Not be saved>
+6	UpLDIDLY3	1	0	 MIPI & LVDS Channel 3 Delay Adjust (0x0~0xf) <Not be saved>
+7	UpSYS_RESET	1	0	System Reset (1 : Reset) <Not be saved>
+*	---------------　KEY　---------------	1	0	-
+8	UpADC_LEVEL_C	2	0	 ADC Value of Center Key (0 ~ 0x3FF)
+A	UpADC_LEVEL_U	2	0	 ADC Value of Up Key (0 ~ 0x3FF)
+C	UpADC_LEVEL_D	2	0	 ADC Value of Down Key (0 ~ 0x3FF)
+E	UpADC_LEVEL_L	2	0	 ADC Value of Left Key (0 ~ 0x3FF)
+10	UpADC_LEVEL_R	2	0	 ADC Value of Right Key (0 ~ 0x3FF)
+12	UpAD_CHT_BIT	1	0	 Number of bit for Chattering ADC Value of Key (1 ~ 8)
+*	---------------　TDN　---------------	1	0	-
+1E	UpTDN_EXTN_THRS_STEP	1	0	 ADC Value unit per one step of THRES in DAY&NIGHT-EXTERN Menu (1 ~ 0x64)
+1F	UpTDN_AUTO_THRS_STEP	1	0	 AGC Value unit per one step of THRES in DAY&NIGHT-AUTO Menu (1 ~ 0x64)
+20	UpTDN_DLY_LOW	2	0	 TDN low delay time (1000->1s, 2000->2s, ..., 20000->20s)
+22	UpTDN_DLY_MIDDLE	2	0	 TDN middle delay time (1000->1s, 2000->2s, ..., 20000->20s)
+24	UpTDN_DLY_HIGH	2	0	 TDN high delay time (1000->1s, 2000->2s, ..., 20000->20s)
+*	---------------　AE　---------------	1	0	-
+#	AE_WINDOW	1	0	-
+32	UpAE2_HSP	2	0	 Luma detection area X start (default +- value)
+34	UpAE2_HEP	2	0	 Luma detection area X end (default +- value)
+36	UpAE2_VSP	2	0	 Luma detection area Y start (default +- value)
+38	UpAE2_VEP	2	0	 Luma detection area Y end (default +- value)
+#	AE_PAR	1	0	-
+3A	UpAE_SHT_SLICE_LINE	2	0	 Limit of Shutter minimum value (line value : spec min ~ 1123)
+3C	UpAE_OUTDOOR_THRS_VAL	1	0	 When OUTDOOR mode, Shutter threshold value (ex. 1125>>3 = 375 => 1/240s)
+3D	UpAE_DEBLUR_THRS_VAL	1	0	 When DEBLUR mode, Shutter threshold value (ex. 1125>>3 = 375 => 1/240s)
+3E	UpAE_SPEED_DC	1	0	 DC IRIS Speed ([Low]0 ~ [Fast]3)
+3F	UpAE_TGT_GAIN	2	0	 Normal Brightness target gain [(UpAE_TGT_GAIN * BRIGHTNESS in Menu) + UpAE_TGT_OFST < 0x3FF]
+41	UpAE_TGT_OFST	2	0	 Normal Brightness target offset [(UpAE_TGT_GAIN * BRIGHTNESS in Menu) + UpAE_TGT_OFST < 0x3FF]
+43	UpAE_SLIC_OFST	2	0	 Normal Brightness Slice level (AE Target - UpAE_SLIC_OFST < Target)
+45	UpAE_CLIP_OFST	2	0	 Normal Brightness Clip level (AE Target + UpAE_CLIP_OFST < 0x3FF)
+47	UpAE_TGT_DCRS_AGC_PT0	2	0	 AGC interlocking point 0 for Target Value to be decreased
+49	UpAE_TGT_DCRS_AGC_PT1	2	0	 AGC interlocking point 1 for Target Value to be decreased
+4B	UpAE_TGT_DCRS_AGC_PT2	2	0	 AGC interlocking point 2 for Target Value to be decreased
+4D	UpAE_TGT_DCRS_VAL_PT0	1	0	 Target Value to be decreased interlocking point 0, [Target_Value = Target - DCRS_TargetVal(Calculate Target through AGC Interlocking)
+4E	UpAE_TGT_DCRS_VAL_PT1	1	0	 Target Value to be decreased interlocking point 1, [Target_Value = Target - DCRS_TargetVal(Calculate Target through AGC Interlocking)
+4F	UpAE_TGT_DCRS_VAL_PT2	1	0	 Target Value to be decreased interlocking point 2, [Target_Value = Target - DCRS_TargetVal(Calculate Target through AGC Interlocking)
+50	UpAE_SPEED	1	0	 Tracking Speed (0 ~ 0x80 ~ 0xFF ->  x0.25 ~ x1 ~ x4)
+51	UpAE_DEBLUR_GAIN	1	0	 Deblur shutter increasing gradient (0x40 ~ 0xFF -> x0.5 ~ x2.0)
+52	UpAE_BLK_LVL_AGC_PT0	2	0	 AGC interlocking point 0 for black level (0x0 ~ 0x300)
+54	UpAE_BLK_LVL_AGC_PT1	2	0	 AGC interlocking point 1 for black level (0x0 ~ 0x300)
+56	UpAE_BLK_LVL_AGC_PT2	2	0	 AGC interlocking point 2 for black level (0x0 ~ 0x300)
+58	UpAE_BLK_LVL_VAL_PT0	1	0	 Black level corresponding to interlocking point 0
+59	UpAE_BLK_LVL_VAL_PT1	1	0	 Black level corresponding to interlocking point 1
+5A	UpAE_BLK_LVL_VAL_PT2	1	0	 Black level corresponding to interlocking point 2
+5B	UpAE_CLP_AGC_PT0	2	0	 AGC interlocking point 0 for CLIP_VALUE
+5D	UpAE_CLP_AGC_PT1	2	0	 AGC interlocking point 1 for CLIP_VALUE
+5F	UpAE_CLP_AGC_PT2	2	0	 AGC interlocking point 2 for CLIP_VALUE
+61	UpAE_CLP_VAL_PT0	2	0	 CLIP VALUE corresponding to interlocking point 0, (Clip_LEVEL = Target_Val + CLIP_VALUE)
+63	UpAE_CLP_VAL_PT1	2	0	 CLIP VALUE corresponding to interlocking point 1, (Clip_LEVEL = Target_Val + CLIP_VALUE)
+65	UpAE_CLP_VAL_PT2	2	0	 CLIP VALUE corresponding to interlocking point 2, (Clip_LEVEL = Target_Val + CLIP_VALUE)
+67	UpAE_SENS_AGC_LMT	2	0	 Limit the Analog Gain Value for each Sensor
+#	WDR_PAR	1	0	-
+69	UpAE_WDR_LTGT_GAIN	2	0	 When WDR Mode, Long Brightness target gain (default +- value)
+6B	UpAE_WDR_LTGT_OFST	2	0	 When WDR Mode, Long Brightness target offset (default +- value)
+6D	UpAE_WDR_LSLIC_OFST	2	0	 When WDR Mode, Long Brightness Slice level (AE Long Target - UpAE_WDR_LSLIC_OFST < Target)
+6F	UpAE_WDR_LCLIP_OFST	2	0	 When WDR Mode, Long Brightness Clip level (AE Long Target + UpAE_WDR_LCLIP_OFST < 0x3FF)
+71	UpAE_WDR_STGT_GAIN	2	0	 When WDR Mode, Short Brightness target gain (default +- value)
+73	UpAE_WDR_STGT_OFST	2	0	 When WDR Mode, Short Brightness target offset (default +- value)
+75	UpAE_WDR_SSLIC_OFST	2	0	 When WDR Mode, Short Brightness Slice level (AE Short Target - UpAE_WDR_SSLIC_OFST < Target)
+77	UpAE_WDR_SCLIP_OFST	2	0	 When WDR Mode, Short Brightness Clip level (AE Short Target + UpAE_WDR_SCLIP_OFST < 0x3FF)
+79	UpAE_WDR_LTGT_DCRS_AGC_PT0	2	0	 When WDR Mode, AGC interlocking point 0 for Target Value to be decreased
+7B	UpAE_WDR_LTGT_DCRS_AGC_PT1	2	0	 When WDR Mode, AGC interlocking point 1 for Target Value to be decreased
+7D	UpAE_WDR_LTGT_DCRS_AGC_PT2	2	0	 When WDR Mode, AGC interlocking point 2 for Target Value to be decreased
+7F	UpAE_WDR_LTGT_DCRS_VAL_PT0	1	0	 When WDR Mode, Target Value to be decreased interlocking point 0, [Target_Value = Target - DCRS_TargetVal(Calculate Target through AGC Interlocking), (Must be DCRS_VAL < Target)]
+80	UpAE_WDR_LTGT_DCRS_VAL_PT1	1	0	 When WDR Mode, Target Value to be decreased interlocking point 1, [Target_Value = Target - DCRS_TargetVal(Calculate Target through AGC Interlocking), (Must be DCRS_VAL < Target)]
+81	UpAE_WDR_LTGT_DCRS_VAL_PT2	1	0	 When WDR Mode, Target Value to be decreased interlocking point 2, [Target_Value = Target - DCRS_TargetVal(Calculate Target through AGC Interlocking), (Must be DCRS_VAL < Target)]
+82	UpAE_WDR_CLP_AGC_PT0	2	0	 When WDR Mode, AGC interlocking point 0 for Long CLIP_VALUE
+84	UpAE_WDR_CLP_AGC_PT1	2	0	 When WDR Mode, AGC interlocking point 1 for Long CLIP_VALUE
+86	UpAE_WDR_CLP_AGC_PT2	2	0	 When WDR Mode, AGC interlocking point 2 for Long CLIP_VALUE
+88	UpAE_WDR_CLP_VAL_PT0	2	0	 When WDR Mode, Long CLIP VALUE corresponding to interlocking point 0 (CLIP_LV = UpAE_WDR_LCIP_OFST + CLIP_VALUE),(Range : iTgtL0 ~ 0x3ff)
+8A	UpAE_WDR_CLP_VAL_PT1	2	0	 When WDR Mode, Long CLIP VALUE corresponding to interlocking point 1 (CLIP_LV = UpAE_WDR_LCIP_OFST + CLIP_VALUE),(Range : iTgtL0 ~ 0x3ff)
+8C	UpAE_WDR_CLP_VAL_PT2	2	0	 When WDR Mode, Long CLIP VALUE corresponding to interlocking point 2 (CLIP_LV = UpAE_WDR_LCIP_OFST + CLIP_VALUE),(Range : iTgtL0 ~ 0x3ff)
+8E	UpAE_WDR_SATLV_AGC_PT0	2	0	 When WDR Mode, AGC interlocking point 0 for Long SATURATION_LEVEL
+90	UpAE_WDR_SATLV_AGC_PT1	2	0	 When WDR Mode, AGC interlocking point 1 for Long SATURATION_LEVEL
+92	UpAE_WDR_SATLV_VAL_PT0	2	0	 When WDR Mode, Long SATURATION LEVEL VALUE corresponding to interlocking point 0
+94	UpAE_WDR_SATLV_VAL_PT1	2	0	 When WDR Mode, Long SATURATION LEVEL VALUE corresponding to interlocking point 1
+96	UpAE_WDR_LS_WGT_AGC_PT0	2	0	 When WDR Mode, As the corresponding value decreases ,the contrast of dark areas expressed from long exposure enhance
+98	UpAE_WDR_LS_WGT_AGC_PT1	2	0	 When WDR Mode, As the corresponding value decreases ,the contrast of dark areas expressed from long exposure enhance
+9A	UpAE_WDR_LS_WGT_VAL0	2	0	 When WDR Mode, As the corresponding value decreases ,the contrast of dark areas expressed from long exposure enhance
+9C	UpAE_WDR_LS_WGT_VAL1	2	0	 When WDR Mode, As the corresponding value decreases ,the contrast of dark areas expressed from long exposure enhance
+9E	UpAE_WDR_LONG_TH_OFST1	2	0
+A0	UpAE_WDR_LONG_TH_OFST2	2	0
+A2	UpAE_WDR_LONG_MIN	1	0	 When WDR Mode, Minimum Value of Long Shutter
+A3	UpAE_WDR_SHORT_MIN	1	0	 When WDR Mode, Minimum Value of Short Shutter
+A4	UpAE_WDR_SENS_AGC_LMT	2	0	 When WDR Mode, Limit the Analog Gain Value for each Sensor
+A6	UpAE_WDR_TMG_SEL	1	0
+*	---------------　AWB　---------------	1	0	-
+#	AWB_WINDOW	1	0	-
+C8	UpAWB_HSP	2	0	 AWB detection area X start (default +- value)
+CA	UpAWB_HW	2	0	 AWB detection area Y end (default +- value)
+CC	UpAWB_VSP	2	0	 AWB detection area Y start (default +- value)
+CE	UpAWB_VW	2	0	 AWB detection area Y end (default +- value)
+#	AWB_PAR	1	0	-
+D0	UpAWB_TCNT_LMT	2	0	 White pixel cnt limit to minimum (under 0x10000)
+D2	UpAWB_DBOFFSET	2	0	 Color map coordinate x offset (default +- value)
+D4	UpAWB_DROFFSET	2	0	 Color map coordinate y offset (default +- value)
+D6	UpAWB_AGC_MIN	2	0	 Chroma AGC position for maximum weight (default +- value)
+D8	UpAWB_AGC_MAX	2	0	 Chroma AGC position for minimum weight (default +- value)
+DA	UpAWB_WDR_AGC_MIN	2	0	 When WDR Mode, Chroma AGC position for maximum weight (default +- value)
+DC	UpAWB_WDR_AGC_MAX	2	0	 When WDR Mode, Chroma AGC position for minimum weight (default +- value)
+DE	UpAWB_AGC_WGT_MIN	1	0	 Chroma minimum weight (under 0x100(100%))
+DF	UpAWB_SPEED_MTRX	1	0	 Matrix tracking speed (Low is high speed, max=0xff)
+E0	UpAWB_YSLICE	2	0	 White Y slice (under 0x3ff)
+E2	UpAWB_YCLIP	2	0	 White Y clip (under 0x3ff, more than UpAWB_YSLICE)
+E4	UpAWB_GAIN_TIMES	1	0	 RGB Gain limit (X times, under 4)
+#	C_TEMP_PAR	1	0	-
+E5	UpAWB_TEMP_DR_L	2	0
+E7	UpAWB_TEMP_DR_M	2	0
+E9	UpAWB_TEMP_DR_H	2	0
+EB	UpAWB_TEMP_VAL_L	2	0
+ED	UpAWB_TEMP_VAL_M	2	0
+EF	UpAWB_TEMP_VAL_H	2	0
+F1	UpAWB_R_WGT	2	0	 Red weight for AWB in Low temperature
+F3	UpAWB_G_WGT	2	0	 Green weight for AWB in Low temperature
+F5	UpAWB_B_WGT	2	0	 Blue weight for AWB in Low temperature
+F7	UpAWB_5000K_AGC_TH	2	0
+#	AWB_POST_CCM	1	0	-
+F9	UpCCM_TEMP_L	2	0
+FB	UpCCM_TEMP_M	2	0
+FD	UpCCM_TEMP_H	2	0
+FF	UpCCM_RR_TEMP_L	2	0
+101	UpCCM_RG_TEMP_L	2	0
+103	UpCCM_RB_TEMP_L	2	0
+105	UpCCM_GR_TEMP_L	2	0
+107	UpCCM_GG_TEMP_L	2	0
+109	UpCCM_GB_TEMP_L	2	0
+10B	UpCCM_BR_TEMP_L	2	0
+10D	UpCCM_BG_TEMP_L	2	0
+10F	UpCCM_BB_TEMP_L	2	0
+111	UpCCM_RR_TEMP_M	2	0
+113	UpCCM_RG_TEMP_M	2	0
+115	UpCCM_RB_TEMP_M	2	0
+117	UpCCM_GR_TEMP_M	2	0
+119	UpCCM_GG_TEMP_M	2	0
+11B	UpCCM_GB_TEMP_M	2	0
+11D	UpCCM_BR_TEMP_M	2	0
+11F	UpCCM_BG_TEMP_M	2	0
+121	UpCCM_BB_TEMP_M	2	0
+123	UpCCM_RR_TEMP_H	2	0
+125	UpCCM_RG_TEMP_H	2	0
+127	UpCCM_RB_TEMP_H	2	0
+129	UpCCM_GR_TEMP_H	2	0
+12B	UpCCM_GG_TEMP_H	2	0
+12D	UpCCM_GB_TEMP_H	2	0
+12F	UpCCM_BR_TEMP_H	2	0
+131	UpCCM_BG_TEMP_H	2	0
+133	UpCCM_BB_TEMP_H	2	0
+*	---------------　COLOR　SUPPRESSION　---------------	1	0	-
+#	LSUP	1	0	-
+154	UpLSUP_ON	1	0	 Low Light color suppression on/off (0: off, 1: on)
+155	UpLSUP_GA_AGC_PT0	2	0	 Low Light color suppression gradient (Y domain control)
+157	UpLSUP_GA_AGC_PT1	2	0	 Low Light color suppression gradient (Y domain control)
+159	UpLSUP_GA_VAL_PT0	1	0	 Low Light color suppression gradient (Y domain control) (0 ~ 0x3F)
+15A	UpLSUP_GA_VAL_PT1	1	0	 Low Light color suppression gradient (Y domain control) (0 ~ 0x3F)
+15B	UpLSUP_TH	1	0	 Low Light color suppression threshold (Y domain control)
+#	CSUP	1	0	-
+15C	UpCSUP_ON	1	0	 High Light color suppression on/off (Y domain control) (0: off, 1: on)
+15D	UpCSUP_GA	1	0	 High Light color suppression gain (Y domain control) (0x40 = x0.5, 0x80 = x1, 0xC0 = x1.5, 0xff = x2)
+15E	UpCSUP_TH_AGC_PT0	2	0	 High Light color suppression threshold (Y domain control)
+160	UpCSUP_TH_AGC_PT1	2	0	 High Light color suppression threshold (Y domain control)
+162	UpCSUP_TH_VAL_PT0	1	0	 High Light color suppression threshold (Y domain control) (0 ~ 0xFF)
+163	UpCSUP_TH_VAL_PT1	1	0	 High Light color suppression threshold (Y domain control) (0 ~ 0xFF)
+#	CESUP	1	0	-
+164	UpCES_ON	1	0	 Color edge suppression on/off (0:Off, 1:On)
+165	UpCES_GA	1	0	 Color edge suppression gain (0x40 = x0.5, 0x80 = x1, 0xC0 = x1.5, 0xff = x2)
+166	UpCES_TH_AGC_PT0	2	0	 Color edge suppression clip
+168	UpCES_TH_AGC_PT1	2	0	 Color edge suppression clip
+16A	UpCES_TH_VAL_PT0	1	0	 Color edge suppression clip
+16B	UpCES_TH_VAL_PT1	1	0	 Color edge suppression clip
+*	---------------　HUE　&　GAIN　---------------	1	0	-
+#	TEMP	1	0	-
+17C	UpHnG_TEMP_L	2	0
+17E	UpHnG_TEMP_M	2	0
+180	UpHnG_TEMP_H	2	0
+#	TEMP_LOW	1	0	-
+182	UpBY_GAINN_TEMP_L	1	0	 B-Y Negative Gain Control (0 ~ 0xFF, Default:0x60)
+183	UpBY_GAINP_TEMP_L	1	0	 B-Y Positive Gain Control (0 ~ 0xFF, Default:0x60)
+184	UpRY_GAINN_TEMP_L	1	0	 R-Y Negative Gain Control (0 ~ 0xFF, Default:0x60)
+185	UpRY_GAINP_TEMP_L	1	0	 R-Y Positive Gain Control (0 ~ 0xFF, Default:0x60)
+186	UpBY_HUEN_TEMP_L	1	0	 B-Y Negative Hue Control (0x1:-90°, 0x80:0°, 0xFF:90°)
+187	UpBY_HUEP_TEMP_L	1	0	 B-Y Positive Hue Control (0x1:-90°, 0x80:0°, 0xFF:90°)
+188	UpRY_HUEN_TEMP_L	1	0	 R-Y Negative Hue Control (0x1:-90°, 0x80:0°, 0xFF:90°)
+189	UpRY_HUEP_TEMP_L	1	0	 R-Y Positive Hue Control (0x1:-90°, 0x80:0°, 0xFF:90°)
+#	TEMP_MID	1	0	-
+18A	UpBY_GAINN_TEMP_M	1	0	 B-Y Negative Gain Control (0 ~ 0xFF, Default:0x60)
+18B	UpBY_GAINP_TEMP_M	1	0	 B-Y Positive Gain Control (0 ~ 0xFF, Default:0x60)
+18C	UpRY_GAINN_TEMP_M	1	0	 R-Y Negative Gain Control (0 ~ 0xFF, Default:0x60)
+18D	UpRY_GAINP_TEMP_M	1	0	 R-Y Positive Gain Control (0 ~ 0xFF, Default:0x60)
+18E	UpBY_HUEN_TEMP_M	1	0	 B-Y Negative Hue Control (0x1:-90°, 0x80:0°, 0xFF:90°)
+18F	UpBY_HUEP_TEMP_M	1	0	 B-Y Positive Hue Control (0x1:-90°, 0x80:0°, 0xFF:90°)
+190	UpRY_HUEN_TEMP_M	1	0	 R-Y Negative Hue Control (0x1:-90°, 0x80:0°, 0xFF:90°)
+191	UpRY_HUEP_TEMP_M	1	0	 R-Y Positive Hue Control (0x1:-90°, 0x80:0°, 0xFF:90°)
+#	TEMP_HI	1	0	-
+192	UpBY_GAINN_TEMP_H	1	0	 B-Y Negative Gain Control (0 ~ 0xFF, Default:0x60)
+193	UpBY_GAINP_TEMP_H	1	0	 B-Y Positive Gain Control (0 ~ 0xFF, Default:0x60)
+194	UpRY_GAINN_TEMP_H	1	0	 R-Y Negative Gain Control (0 ~ 0xFF, Default:0x60)
+195	UpRY_GAINP_TEMP_H	1	0	 R-Y Positive Gain Control (0 ~ 0xFF, Default:0x60)
+196	UpBY_HUEN_TEMP_H	1	0	 B-Y Negative Hue Control (0x1:-90°, 0x80:0°, 0xFF:90°)
+197	UpBY_HUEP_TEMP_H	1	0	 B-Y Positive Hue Control (0x1:-90°, 0x80:0°, 0xFF:90°)
+198	UpRY_HUEN_TEMP_H	1	0	 R-Y Negative Hue Control (0x1:-90°, 0x80:0°, 0xFF:90°)
+199	UpRY_HUEP_TEMP_H	1	0	 R-Y Positive Hue Control (0x1:-90°, 0x80:0°, 0xFF:90°)
+*	---------------　GAMMA　---------------	1	0	-
+1A4	UpGAMMA_Y_ON	1	0	 Y GAMMA on/off (0: off, 1: on)
+1A5	UpGAMMA_C_ON	1	0	 C GAMMA on/off (0:off, 1:on)
+1A6	UpYGMA_AGC_PT0	2	0	 Apply Y Gamma1 interlocking point 0
+1A8	UpYGMA_AGC_PT1	2	0	 Apply Y Gamma2 interlocking point 1
+1AA	UpCGMA_AGC_PT0	2	0	 Apply C Gamma1 interlocking point 0
+1AC	UpCGMA_AGC_PT1	2	0	 Apply C Gamma2 interlocking point 1
+1AE	UpYGMA_WDR_AGC_PT0	2	0	 Apply Y Gamma1 interlocking point 0
+1B0	UpYGMA_WDR_AGC_PT1	2	0	 Apply Y Gamma2 interlocking point 1
+1B2	UpCGMA_WDR_AGC_PT0	2	0	 Apply C Gamma1 interlocking point 0
+1B4	UpCGMA_WDR_AGC_PT1	2	0	 Apply C Gamma2 interlocking point 1
+*	---------------　DNR　---------------	1	0	-
+#	DNR_AGC_PT	1	0	-
+1CC	UpDNR_AGC_PT0	2	0	 AGC interlocking point 0 in DNR function (0x0 ~ UpDNR_AGC_PT1)
+1CE	UpDNR_AGC_PT1	2	0	 AGC interlocking point 1 in DNR function (0x0 ~ UpDNR_AGC_PT2)
+1D0	UpDNR_AGC_PT2	2	0	 AGC interlocking point 2 in DNR function (0x0 ~ AGC Max value)
+1D2	UpDNR_WDR_AGC_PT0	2	0	 AGC interlocking point 0 in DNR function of WDR (0x0 ~ UpDNR_WDR_AGC_PT1)
+1D4	UpDNR_WDR_AGC_PT1	2	0	 AGC interlocking point 1 in DNR function of WDR (0x0 ~ UpDNR_WDR_AGC_PT2)
+1D6	UpDNR_WDR_AGC_PT2	2	0	 AGC interlocking point 2 in DNR function of WDR (0x0 ~ AGC Max value)
+#	DNR_VAL_OFST	1	0	-
+1D8	UpDNR_AGC_OFST_PVAL0	1	0	 DNR Q-table point 0 plus offset
+1D9	UpDNR_AGC_OFST_PVAL1	1	0	 DNR Q-table point 1 plus offset
+1DA	UpDNR_AGC_OFST_PVAL2	1	0	 DNR Q-table point 2 plus offset
+1DB	UpDNR_AGC_OFST_MVAL0	1	0	 DNR Q-table point 0 minus offset
+1DC	UpDNR_AGC_OFST_MVAL1	1	0	 DNR Q-table point 1 minus offset
+1DD	UpDNR_AGC_OFST_MVAL2	1	0	 DNR Q-table point 2 minus offset
+#	DNR_HPF_AGC_PT	1	0	-
+1DE	UpDNR_AGC_HPF_PT0	2	0	 AGC interlocking point 0 in DNR function (0x0 ~ UpDNR_AGC_HPF_PT1)
+1E0	UpDNR_AGC_HPF_PT1	2	0	 AGC interlocking point 1 in DNR function (0x0 ~ UpDNR_AGC_HPF_PT2)
+1E2	UpDNR_AGC_HPF_PT2	2	0	 AGC interlocking point 2 in DNR function (0x0 ~ AGC Max value)
+#	DNR_HPF_GAIN	1	0	-
+1E4	UpDNR_HPF_GAIN_LV0_PT0	1	0	 HPF gain LV0 (corresponding to AGC interlocking Point 0) (0x0 ~ 0x7)
+1E5	UpDNR_HPF_GAIN_LV0_PT1	1	0	 HPF gain LV0 (corresponding to AGC interlocking Point 1) (0x0 ~ 0x7)
+1E6	UpDNR_HPF_GAIN_LV0_PT2	1	0	 HPF gain LV0 (corresponding to AGC interlocking Point 2) (0x0 ~ 0x7)
+1E7	UpDNR_HPF_GAIN_LV1_PT0	1	0	 HPF gain interlocking point 0 in DNR function (0x0 ~ 0x7)
+1E8	UpDNR_HPF_GAIN_LV1_PT1	1	0	 HPF gain interlocking point 1 in DNR function (0x0 ~ 0x7)
+1E9	UpDNR_HPF_GAIN_LV1_PT2	1	0	 HPF gain interlocking point 2 in DNR function (0x0 ~ 0x7)
+1EA	UpDNR_HPF_GAIN_LV2_PT0	1	0	 HPF gain interlocking point 0 in DNR function (0x0 ~ 0x7)
+1EB	UpDNR_HPF_GAIN_LV2_PT1	1	0	 HPF gain interlocking point 1 in DNR function (0x0 ~ 0x7)
+1EC	UpDNR_HPF_GAIN_LV2_PT2	1	0	 HPF gain interlocking point 2 in DNR function (0x0 ~ 0x7)
+*	---------------　SHARPNESS　---------------	1	0	-
+1F4	UpSHARPNESS_GAIN	1	0	 Sharpness Gain (0=OFF, 1=x5, 2=x2.5, 3=x1.67, 4=1.25, 5=x1, 6=x0.83, 8=x0.625, 0xA=x0.5, 0x14=x0.25, 0x32=x0.1)
+1F5	UpSHARPNESS_GAIN_CVBS	1	0	 Sharpness Gain CVBS(0=OFF, 1=x5, 2=x2.5, 3=x1.67, 4=1.25, 5=x1, 6=x0.83, 8=x0.625, 0xA=x0.5, 0x14=x0.25, 0x32=x0.1)
+#	SHARPNESS_AGC_PT	1	0	-
+1F6	UpSHP_AGC_PT0	2	0	 AGC interlocking point 0 in sharpness function (0x0 ~ UpSHP_AGC_PT1)
+1F8	UpSHP_AGC_PT1	2	0	 AGC interlocking point 1 in sharpness function (UpSHP_AGC_PT0 ~ UpSHP_AGC_PT1)
+1FA	UpSHP_AGC_PT2	2	0	 AGC interlocking point 2 in sharpness function (UpSHP_AGC_PT1 ~ AGC Max value)
+1FC	UpSHP_WDR_AGC_PT0	2	0	 AGC interlocking point 0 in sharpness function of WDR (0x0 ~ UpSHP_AGC_PT1)
+1FE	UpSHP_WDR_AGC_PT1	2	0	 AGC interlocking point 1 in sharpness function of WDR (UpSHP_AGC_PT0 ~ UpSHP_AGC_PT1)
+200	UpSHP_WDR_AGC_PT2	2	0	 AGC interlocking point 2 in sharpness function of WDR (UpSHP_AGC_PT1 ~ AGC Max value)
+#	SHARPNESS_PT0	1	0	-
+202	UpAPT55_TH1_PT0	2	0	 Sharpness 5x5 threshold 1 (corresponding to Point 0) (0x0 ~ UpAPT55_TH2_PT0)
+204	UpAPT55_TH2_PT0	2	0	 Sharpness 5x5 threshold 2 (corresponding to Point 0) (0x0 ~ 0xFFF)
+206	UpAPT55_TH3_PT0	2	0	 Sharpness 5x5 threshold 3 (corresponding to Point 0) (0x0 ~ 0x3FF)
+208	UpAPT55_GAIN1N_PT0	1	0	 Sharpness 5x5 gain negative edge 1 (corresponding to Point 0) (0x0 ~ 0xFF)
+209	UpAPT55_GAIN2N_PT0	1	0	 Sharpness 5x5 gain negative edge 2 (corresponding to Point 0) (0x0 ~ 0xFF)
+20A	UpAPT55_GAIN1P_PT0	1	0	 Sharpness 5x5 gain positive edge 1 (corresponding to Point 0) (0x0 ~ 0xFF)
+20B	UpAPT55_GAIN2P_PT0	1	0	 Sharpness 5x5 gain positive edge 2 (corresponding to Point 0) (0x0 ~ 0xFF)
+20C	UpAPT33_SLIC_PT0	2	0	 Sharpness 3x3 slice value (corresponding to Point 0) ((0x0 ~ 0x3FF)
+20E	UpAPT33_CLIP_PT0	2	0	 Sharpness 3x3 clip value (corresponding to Point 0) (0x0 ~ 0x3FF)
+210	UpAPT33_GAIN_PT0	1	0	 Sharpness 3x3 gain (corresponding to Point 0) (0x0 ~ 0xFF)
+#	SHARPNESS_PT1	1	0	-
+211	UpAPT55_TH1_PT1	2	0	 Sharpness 5x5 threshold 1 (corresponding to Point 1) (0x0 ~ UpAPT55_TH2_PT1)
+213	UpAPT55_TH2_PT1	2	0	 Sharpness 5x5 threshold 2 (corresponding to Point 1) (0x0 ~ 0xFFF)
+215	UpAPT55_TH3_PT1	2	0	 Sharpness 5x5 threshold 3 (corresponding to Point 1) (0x0 ~ 0x3FF)
+217	UpAPT55_GAIN1N_PT1	1	0	 Sharpness 5x5 negative gain 1 (corresponding to Point 1) (0x0 ~ 0xFF)
+218	UpAPT55_GAIN2N_PT1	1	0	 Sharpness 5x5 negative gain 2 (corresponding to Point 1) (0x0 ~ 0xFF)
+219	UpAPT55_GAIN1P_PT1	1	0	 Sharpness 5x5 positive gain 1 (corresponding to Point 1) (0x0 ~ 0xFF)
+21A	UpAPT55_GAIN2P_PT1	1	0	 Sharpness 5x5 positive gain 2 (corresponding to Point 1) (0x0 ~ 0xFF)
+21B	UpAPT33_SLIC_PT1	2	0	 Sharpness 3x3 slice value (corresponding to Point 1) (0x0 ~ 0x3FF)
+21D	UpAPT33_CLIP_PT1	2	0	 Sharpness 3x3 clip value (corresponding to Point 1) (0x0 ~ 0x3FF)
+21F	UpAPT33_GAIN_PT1	1	0	 Sharpness 3x3 gain (corresponding to Point 1) (0x0 ~ 0xFF)
+#	SHARPNESS_PT2	1	0	-
+220	UpAPT55_TH1_PT2	2	0	 Sharpness 5x5 threshold 1 (corresponding to Point 2) (0x0 ~ UpAPT55_TH2_PT2)
+222	UpAPT55_TH2_PT2	2	0	 Sharpness 5x5 threshold 2 (corresponding to Point 2) (0x0 ~ 0xFFF)
+224	UpAPT55_TH3_PT2	2	0	 Sharpness 5x5 threshold 3 (corresponding to Point 2) (0x0 ~ 0x3FF)
+226	UpAPT55_GAIN1N_PT2	1	0	 Sharpness 5x5 negative gain 1 (corresponding to Point 2) (0x0 ~ 0xFF)
+227	UpAPT55_GAIN2N_PT2	1	0	 Sharpness 5x5 negative gain 2 (corresponding to Point 2) (0x0 ~ 0xFF)
+228	UpAPT55_GAIN1P_PT2	1	0	 Sharpness 5x5 positive gain 1 (corresponding to Point 2) (0x0 ~ 0xFF)
+229	UpAPT55_GAIN2P_PT2	1	0	 Sharpness 5x5 positive gain 2 (corresponding to Point 2) (0x0 ~ 0xFF)
+22A	UpAPT33_SLIC_PT2	2	0	 Sharpness 3x3 slice value (corresponding to Point 2) (0x0 ~ 0x3FF)
+22C	UpAPT33_CLIP_PT2	2	0	 Sharpness 3x3 clip value (corresponding to Point 2) (0x0 ~ 0x3FF)
+22E	UpAPT33_GAIN_PT2	1	0	 Sharpness 3x3 gain (corresponding to Point 2) (0x0 ~ 0xFF)
+*	---------------　DEFOG　---------------	1	0	-
+#	DEFOG	1	0	-
+23A	UpDEFOG_TH_LOW	2	0	 Defog Maximum Strength for menu LOW (0x0 ~ 0xffff)
+23C	UpDEFOG_TH_MID	2	0	 Defog Maximum Strength for menu MIDDLE (LOW ~ 0xffff)
+23E	UpDEFOG_TH_HIGH	2	0	 Defog Maximum Strength for menu HIGH (MIDDLE ~ 0xffff)
+*	---------------　ACE　---------------	1	0	-
+#	ACE_Common	1	0	-
+24E	UpACE_IIR	1	0	 ACE IIR coefficient (0x0 ~ 0x3f)
+24F	UpACE_DTH	1	0	 Threshold dividing histogram into 2 areas [Histogram Area smaller Than DTH Value means TH1[Dark Area],In the opposite, TH2[Bright Area]
+250	UpACE_WDR_DTH	1	0	 When WDR Mode, Threshold dividing histogram into 2 areas [Histogram Area Smaller Than DTH Value means TH1[Dark Area],In the opposite, TH2[Bright Area]
+#	ACE_AGC_PT	1	0	-
+251	UpACE_AGC_PT0	2	0	 AGC interlocking point 0 in ACE function
+253	UpACE_AGC_PT1	2	0	 AGC interlocking point 1 in ACE function
+255	UpACE_AGC_PT2	2	0	 AGC interlocking point 2 in ACE function
+257	UpACE_WDR_AGC_PT0	2	0	 When WDR Mode, AGC interlocking point 0 in ACE function
+259	UpACE_WDR_AGC_PT1	2	0	 When WDR Mode, AGC interlocking point 1 in ACE function
+25B	UpACE_WDR_AGC_PT2	2	0	 When WDR Mode, AGC interlocking point 2 in ACE function
+#	ACE_PT0	1	0	-
+25D	UpACE_TH1_LOW_VAL_PT0	1	0	 When ACE-LOW, Value to be applied to TH1 Area corresponding to interlocking point 0 (Apply to TH1[Dark Area])
+25E	UpACE_TH1_MID_VAL_PT0	1	0	 When ACE-MID, Value to be applied to TH1 Area corresponding to interlocking point 0 (Apply to TH1[Dark Area])
+25F	UpACE_TH1_HIGH_VAL_PT0	1	0	 When ACE-HIGH, Value to be applied to TH1 Area corresponding to interlocking point 0 (Apply to TH1[Dark Area])
+260	UpACE_TH2_LOW_VAL_PT0	1	0	 When ACE-LOW, Value to be applied to TH2 Area corresponding to interlocking point 0 (Apply to TH2[Bright Area])
+261	UpACE_TH2_MID_VAL_PT0	1	0	 When ACE-MID, Value to be applied to TH2 Area corresponding to interlocking point 0 (Apply to TH2[Bright Area])
+262	UpACE_TH2_HIGH_VAL_PT0	1	0	 When ACE-HIGH, Value to be applied to TH2 Area corresponding to interlocking point 0 (Apply to TH2[Bright Area])
+#	ACE_PT1	1	0	-
+263	UpACE_TH1_LOW_VAL_PT1	1	0	 When ACE-LOW, Value to be applied to TH1 Area corresponding to interlocking point 1 (Apply to TH1[Dark Area])
+264	UpACE_TH1_MID_VAL_PT1	1	0	 When ACE-MID, Value to be applied to TH1 Area corresponding to interlocking point 1 (Apply to TH1[Dark Area])
+265	UpACE_TH1_HIGH_VAL_PT1	1	0	 When ACE-HIGH, Value to be applied to TH1 Area corresponding to interlocking point 1 (Apply to TH1[Dark Area])
+266	UpACE_TH2_LOW_VAL_PT1	1	0	 When ACE-LOW, Value to be applied to TH2 Area corresponding to interlocking point 1 (Apply to TH2[Bright Area])
+267	UpACE_TH2_MID_VAL_PT1	1	0	 When ACE-MID, Value to be applied to TH2 Area corresponding to interlocking point 1 (Apply to TH2[Bright Area])
+268	UpACE_TH2_HIGH_VAL_PT1	1	0	 When ACE-HIGH, Value to be applied to TH2 Area corresponding to interlocking point 1 (Apply to TH2[Bright Area])
+#	ACE_PT2	1	0	-
+269	UpACE_TH1_VAL_PT2	1	0	 Value to be applied to TH1 Area corresponding to interlocking point 2 (Apply to TH1[Dark Area])
+26A	UpACE_TH2_VAL_PT2	1	0	 Value to be applied to TH2 Area corresponding to interlocking point 2 (Apply to TH2[Bright Area])
+#	ACE_GMGN	1	0	-
+26B	UpACE_GMGN_VAL_PT0	1	0	 Gamma corresponding to interlocking point 0
+26C	UpACE_GMGN_VAL_PT1	1	0	 Gamma corresponding to interlocking point 1
+26D	UpACE_GMGN_VAL_PT2	1	0	 Gamma corresponding to interlocking point 2
+#	ACE_WDR_PT	1	0	-
+26E	UpACE_WDR_TH1_VAL_PT0	1	0	 When WDR Mode, Value to be applied to TH1 Area corresponding to interlocking point 0 (Apply to TH1[Dark Area])(Range : 0x0 ~ 0xff)
+26F	UpACE_WDR_TH1_VAL_PT1	1	0	 When WDR Mode, Value to be applied to TH1 Area corresponding to interlocking point 1 (Apply to TH1[Dark Area])(Range : 0x0 ~ 0xff)
+270	UpACE_WDR_TH1_VAL_PT2	1	0	 When WDR Mode, Value to be applied to TH1 Area corresponding to interlocking point 2 (Apply to TH1[Dark Area])(Range : 0x0 ~ 0xff)
+271	UpACE_WDR_TH2_VAL_PT0	1	0	 When WDR Mode, Value to be applied to TH2 Area corresponding to interlocking point 0 (Apply to TH2[Bright Area])(Range : 0x0 ~ 0xff)
+272	UpACE_WDR_TH2_VAL_PT1	1	0	 When WDR Mode, Value to be applied to TH2 Area corresponding to interlocking point 1 (Apply to TH2[Bright Area])(Range : 0x0 ~ 0xff)
+273	UpACE_WDR_TH2_VAL_PT2	1	0	 When WDR Mode, Value to be applied to TH2 Area corresponding to interlocking point 2 (Apply to TH2[Bright Area])(Range : 0x0 ~ 0xff)
+#	ACE_WDR_GMGN	1	0	-
+274	UpACE_WDR_GMGN_VAL_PT0	1	0	 When WDR Mode, Gamma corresponding to interlocking point 0
+275	UpACE_WDR_GMGN_VAL_PT1	1	0	 When WDR Mode, Gamma corresponding to interlocking point 1
+276	UpACE_WDR_GMGN_VAL_PT2	1	0	 When WDR Mode, Gamma corresponding to interlocking point 2
+*	---------------　HIGH　LIGHT　MASK　---------------	1	0	-
+280	UpHLMASK_THRS_STEP	1	0	 Menu Step of High Light masking level (0 ~ 0xA)
+281	UpHLMASK_CY	1	0	 HLMASK CY of Color for Customize Color Menu (0 ~ 0xFF)
+282	UpHLMASK_CB	1	0	 HLMASK CB of Color for Customize Color Menu (0 ~ 0xFF)
+283	UpHLMASK_CR	1	0	 HLMASK CR of Color for Customize Color Menu (0 ~ 0xFF)
+*	---------------　DEFECT　---------------	1	0	-
+28A	UpDEFECT_AGC_PT0	2	0	 AGC value of Rather dark for control defect. (0 ~ 0x1F4 AGC value)
+28C	UpDEFECT_AGC_PT1	2	0	 AGC value of Dark for control defect. (MIN ~ 0x1F4 AGC value)
+28E	UpDEFECT_AGC_PT2	2	0	 AGC value of Very dark for control defect. (MIDDLE ~ 0x1F4 AGC value)
+290	UpDEFECT_GA	1	0	 Within the pattern, this parameter uses to detect directional defect. Difference gain for isolated point determination. (0x40 = x0.5, 0x80 = x1, 0xC0 = x1.5, 0xff = x2)
+291	UpDEFECT_SPOT_GA	1	0	 Spot pattern area gain. (0x40 = x0.5, 0x80 = x1, 0xC0 = x1.5, 0xff = x2)
+292	UpDEFECT_TSEL	1	0	 Select test image in core for directional defect correction. (VLOCKI)  "0" : Normal operation  "1" : Difference values for isolated points  "2" : Image before correction  "3" : Complete correction image (100% correction image except weight).  "4" : Defect pattern detection value
+*	---------------　ENCODER　---------------	1	0	-
+2A8	UpENC_CSTM	1	0	 0 : Default table, 1 : Cstm parameter
+#	MODE_T	1	0	-
+2A9	UpENC_RYGAINP_T	1	0	 R-Y Positive Gain Control for HD-Analog (0 ~ 0xFF) <MODE_T>
+2AA	UpENC_RYGAINN_T	1	0	 R-Y Negative Gain Control for HD-Analog (0 ~ 0xFF) <MODE_T>
+2AB	UpENC_BYGAINP_T	1	0	 B-Y Positive Gain Control for HD-Analog (0 ~ 0xFF) <MODE_T>
+2AC	UpENC_BYGAINN_T	1	0	 B-Y Negative Gain Control for HD-Analog (0 ~ 0xFF) <MODE_T>
+2AD	UpENC_RYHUEP_T	1	0	 R-Y Positive Hue Control for HD-Analog <MODE_T>
+2AE	UpENC_RYHUEN_T	1	0	 R-Y Negative Hue Control for HD-Analog <MODE_T>
+2AF	UpENC_BYHUEP_T	1	0	 B-Y Positive Hue Control for HD-Analog <MODE_T>
+2B0	UpENC_BYHUEN_T	1	0	 B-Y Negative Hue Control for HD-Analog <MODE_T>
+2B1	UpWHITE_LV_T	2	0	 White level control parameter <MODE_T>
+2B3	UpBLANK_LV_T	2	0	 Blank level control parameter <MODE_T>
+2B5	UpPEDESTAL_LV_T	2	0	 Pedestal level control parameter <MODE_T>
+2B7	UpFSC_TGT_T	4	0	 Deciding Target for SubCarrier Frequency <MODE_T>
+2BB	UpY_MGAIN_T	2	0	 Gain to be Multiplied to Y Output Value <MODE_T>
+2BD	UpCB_MGAIN_T	2	0	 Gain to be Multiplied to Cb Value <MODE_T>
+2BF	UpCR_MGAIN_T	2	0	 Gain to be Multiplied to Cr Value <MODE_T>
+2C1	UpCB_BST_T	2	0	 Burst amplitude & phase select parameter(Cr) <MODE_T>
+2C3	UpCR_BST_T	2	0	 Burst amplitude & phase select parameter(Cb) <MODE_T>
+2C5	UpHSC_K_T	2	0	 Horizontal Scaler Ratio <MODE_T>
+2C7	UpHLOCK_CAT_T	2	0	 Video Encoder internal H sync delay parameter based on input H sync <MODE_T>
+2C9	UpVLOCK_CAT_EV_T	2	0	 Contolling Vertical Locking Catch Point(Even field) <MODE_T>
+2CB	UpVLOCK_CAT_OD_T	2	0	 Contolling Vertical Locking Catch Point(Odd field) <MODE_T>
+2CD	UpCRX_AUTO_CAT_T	2	0	 Delays the UTC data catching point of the corresponding parameter value from the first high signal, and the following datas are catched of the period of BITRATE (proceeded in the range of [UpCRX_HPOSEVS ~ UpCRX_HPOSEVE]) <MODE_T>
+2CF	UpCRX_HPOSEVS_T	2	0	 When UTC Communication, Start Position of Data Catching Point <MODE_T>
+2D1	UpCRX_HPOSEVE_T	2	0	 When UTC Communication, End Position of Data Catching Point <MODE_T>
+2D3	UpCRX_BITRATE_T	2	0	 Decides the Catching Period of UTC Data <MODE_T>
+#	MODE_C	1	0	-
+2D5	UpENC_RYGAINP_C	1	0	 R-Y Positive Gain Control for HD-Analog(0 ~ 0xFF) <MODE_C>
+2D6	UpENC_RYGAINN_C	1	0	 R-Y Negative Gain Control for HD-Analog(0 ~ 0xFF) <MODE_C>
+2D7	UpENC_BYGAINP_C	1	0	 B-Y Positive Gain Control for HD-Analog(0 ~ 0xFF) <MODE_C>
+2D8	UpENC_BYGAINN_C	1	0	 B-Y Negative Gain Control for HD-Analog(0 ~ 0xFF) <MODE_C>
+2D9	UpENC_RYHUEP_C	1	0	 R-Y Positive Hue Control for HD-Analog <MODE_C>
+2DA	UpENC_RYHUEN_C	1	0	 R-Y Negative Hue Control for HD-Analog <MODE_C>
+2DB	UpENC_BYHUEP_C	1	0	 B-Y Positive Hue Control for HD-Analog <MODE_C>
+2DC	UpENC_BYHUEN_C	1	0	 B-Y Negative Hue Control for HD-Analog <MODE_C>
+2DD	UpWHITE_LV_C	2	0	 White level control parameter <MODE_C>
+2DF	UpBLANK_LV_C	2	0	 Blank level control parameter <MODE_C>
+2E1	UpPEDESTAL_LV_C	2	0	 Pedestal level control parameter <MODE_C>
+2E3	UpFSC_TGT_C	4	0	 Deciding Target for SubCarrier Frequency <MODE_C>
+2E7	UpY_MGAIN_C	2	0	 Gain to be Multiplied to Y Output Value <MODE_C>
+2E9	UpCB_MGAIN_C	2	0	 Gain to be Multiplied to Cb Value <MODE_C>
+2EB	UpCR_MGAIN_C	2	0	 Gain to be Multiplied to Cr Value <MODE_C>
+2ED	UpCB_BST_C	2	0	 Burst amplitude & phase select parameter(Cr) <MODE_C>
+2EF	UpCR_BST_C	2	0	 Burst amplitude & phase select parameter(Cb) <MODE_C>
+2F1	UpHSC_K_C	2	0	 Horizontal Scaler Ratio <MODE_C>
+2F3	UpHLOCK_CAT_C	2	0	 Video Encoder internal H sync delay parameter based on input H sync <MODE_C>
+2F5	UpVLOCK_CAT_EV_C	2	0	 Contolling Vertical Locking Catch Point(Even field) <MODE_C>
+2F7	UpVLOCK_CAT_OD_C	2	0	 Contolling Vertical Locking Catch Point(Odd field) <MODE_C>
+2F9	UpCRX_AUTO_CAT_C	2	0	 Delays the UTC data catching point of the corresponding parameter value from the first high signal, and the following datas are catched of the period of BITRATE (proceeded in the range of [UpCRX_HPOSEVS ~ UpCRX_HPOSEVE]) <MODE_C>
+2FB	UpCRX_HPOSEVS_C	2	0	 When UTC Communication, Start Position of Data Catching Point <MODE_C>
+2FD	UpCRX_HPOSEVE_C	2	0	 When UTC Communication, End Position of Data Catching Point <MODE_C>
+2FF	UpCRX_BITRATE_C	2	0	 Decides the Catching Period of UTC Data <MODE_C>
+#	MODE_A	1	0	-
+301	UpENC_RYGAINP_A	1	0	 R-Y Positive Gain Control for HD-Analog(0 ~ 0xFF) <MODE_A>
+302	UpENC_RYGAINN_A	1	0	 R-Y Negative Gain Control for HD-Analog(0 ~ 0xFF) <MODE_A>
+303	UpENC_BYGAINP_A	1	0	 B-Y Positive Gain Control for HD-Analog(0 ~ 0xFF) <MODE_A>
+304	UpENC_BYGAINN_A	1	0	 B-Y Negative Gain Control for HD-Analog(0 ~ 0xFF) <MODE_A>
+305	UpENC_RYHUEP_A	1	0	 R-Y Positive Hue Control for HD-Analog <MODE_A>
+306	UpENC_RYHUEN_A	1	0	 R-Y Negative Hue Control for HD-Analog <MODE_A>
+307	UpENC_BYHUEP_A	1	0	 B-Y Positive Hue Control for HD-Analog <MODE_A>
+308	UpENC_BYHUEN_A	1	0	 B-Y Negative Hue Control for HD-Analog <MODE_A>
+309	UpWHITE_LV_A	2	0	 White level control parameter <MODE_A>
+30B	UpBLANK_LV_A	2	0	 Blank level control parameter <MODE_A>
+30D	UpPEDESTAL_LV_A	2	0	 Pedestal level control parameter <MODE_A>
+30F	UpFSC_TGT_A	4	0	 Deciding Target for SubCarrier Frequency <MODE_A>
+313	UpY_MGAIN_A	2	0	 Gain to be Multiplied to Y Output Value <MODE_A>
+315	UpCB_MGAIN_A	2	0	 Gain to be Multiplied to Cb Value <MODE_A>
+317	UpCR_MGAIN_A	2	0	 Gain to be Multiplied to Cr Value <MODE_A>
+319	UpCB_BST_A	2	0	 Burst amplitude & phase select parameter(Cr) <MODE_A>
+31B	UpCR_BST_A	2	0	 Burst amplitude & phase select parameter(Cb) <MODE_A>
+31D	UpHSC_K_A	2	0	 Horizontal Scaler Ratio <MODE_A>
+31F	UpHLOCK_CAT_A	2	0	 Video Encoder internal H sync delay parameter based on input H sync <MODE_A>
+321	UpVLOCK_CAT_EV_A	2	0	 Contolling Vertical Locking Catch Point(Even field) <MODE_A>
+323	UpVLOCK_CAT_OD_A	2	0	 Contolling Vertical Locking Catch Point(Odd field) <MODE_A>
+325	UpCRX_AUTO_CAT_A	2	0	 Delays the UTC data catching point of the corresponding parameter value from the first high signal, and the following datas are catched of the period of BITRATE (proceeded in the range of [UpCRX_HPOSEVS ~ UpCRX_HPOSEVE]) <MODE_A>
+327	UpCRX_HPOSEVS_A	2	0	 When UTC Communication, Start Position of Data Catching Point <MODE_A>
+329	UpCRX_HPOSEVE_A	2	0	 When UTC Communication, End Position of Data Catching Point <MODE_A>
+32B	UpCRX_BITRATE_A	2	0	 Decides the Catching Period of UTC Data <MODE_A>
+#	MODE_CVBS	1	0	-
+32D	UpENC_RYGAINP_CVBS	1	0	 R-Y Positive Gain Control for HD-Analog(0 ~ 0xFF) <MODE_CVBS>
+32E	UpENC_RYGAINN_CVBS	1	0	 R-Y Negative Gain Control for HD-Analog(0 ~ 0xFF) <MODE_CVBS>
+32F	UpENC_BYGAINP_CVBS	1	0	 B-Y Positive Gain Control for HD-Analog(0 ~ 0xFF) <MODE_CVBS>
+330	UpENC_BYGAINN_CVBS	1	0	 B-Y Negative Gain Control for HD-Analog(0 ~ 0xFF) <MODE_CVBS>
+331	UpENC_RYHUEP_CVBS	1	0	 R-Y Positive Hue Control for HD-Analog <MODE_CVBS>
+332	UpENC_RYHUEN_CVBS	1	0	 R-Y Negative Hue Control for HD-Analog <MODE_CVBS>
+333	UpENC_BYHUEP_CVBS	1	0	 B-Y Positive Hue Control for HD-Analog <MODE_CVBS>
+334	UpENC_BYHUEN_CVBS	1	0	 B-Y Negative Hue Control for HD-Analog <MODE_CVBS>
+335	UpWHITE_LV_CVBS	2	0	 White level control parameter <MODE_CVBS>
+337	UpBLANK_LV_CVBS	2	0	 Blank level control parameter <MODE_CVBS>
+339	UpPEDESTAL_LV_CVBS	2	0	 Pedestal level control parameter <MODE_CVBS>
+33B	UpFSC_TGT_CVBS	4	0	 Deciding Target for SubCarrier Frequency <MODE_CVBS>
+33F	UpY_MGAIN_CVBS	2	0	 Gain to be Multiplied to Y Output Value <MODE_CVBS>
+341	UpCB_MGAIN_CVBS	2	0	 Gain to be Multiplied to Cb Value <MODE_CVBS>
+343	UpCR_MGAIN_CVBS	2	0	 Gain to be Multiplied to Cr Value <MODE_CVBS>
+345	UpCB_BST_CVBS	2	0	 Burst amplitude & phase select parameter(Cr) <MODE_CVBS>
+347	UpCR_BST_CVBS	2	0	 Burst amplitude & phase select parameter(Cb) <MODE_CVBS>
+349	UpHSC_K_CVBS	2	0	 Horizontal Scaler Ratio <MODE_CVBS>
+34B	UpHLOCK_CAT_CVBS	2	0	 Video Encoder internal H sync delay parameter based on input H sync <MODE_CVBS>
+34D	UpVLOCK_CAT_EV_CVBS	2	0	 Contolling Vertical Locking Catch Point(Even field) <MODE_CVBS>
+34F	UpVLOCK_CAT_OD_CVBS	2	0	 Contolling Vertical Locking Catch Point(Odd field) <MODE_CVBS>
+351	UpCRX_AUTO_CAT_CVBS	2	0	 Delays the UTC data catching point of the corresponding parameter value from the first high signal, and the following datas are catched of the period of BITRATE (proceeded in the range of [UpCRX_HPOSEVS ~ UpCRX_HPOSEVE]) <MODE_CVBS>
+353	UpCRX_HPOSEVS_CVBS	2	0	 When UTC Communication, Start Position of Data Catching Point <MODE_CVBS>
+355	UpCRX_HPOSEVE_CVBS	2	0	 When UTC Communication, End Position of Data Catching Point <MODE_CVBS>
+357	UpCRX_BITRATE_CVBS	2	0	 Decides the Catching Period of UTC Data <MODE_CVBS>
+359	UpDKX	1	0	 Horizontal coefficient applied when DownScaler is used <MODE_CVBS>
+35A	UpDKY	1	0	 Vertical coefficient applied when DownScaler is used <MODE_CVBS>
+35B	UpDS_HOFF	2	0	 Horizontal offset applied when DownScaler is used <MODE_CVBS>
+35D	UpDS_VOFF	2	0	 Vertical offset applied when DownScaler is used <MODE_CVBS>
+*	---------------　PARKING-GUIDE-LINE　---------------	1	0	-
+370	UpPARK_LINE0_Y	1	0
+371	UpPARK_LINE0_CB	1	0
+372	UpPARK_LINE0_CR	1	0
+373	UpPARK_LINE1_Y	1	0
+374	UpPARK_LINE1_CB	1	0
+375	UpPARK_LINE1_CR	1	0
+376	UpPARK_LINE2_Y	1	0
+377	UpPARK_LINE2_CB	1	0
+378	UpPARK_LINE2_CR	1	0
+*	---------------　ADAPTIVE-LIGHTING　---------------	1	0	-
+3C0	UpAE_LED_TuningOn	1	0	 Tuning Mode Enable
+3C1	UpAE_LED_TEST_STEP	2	0	 LED_TEST_STEP (0x0 ~ 0xFFFF)
+3C3	UpAE_LED_TEST_MIN	3	0	 LED_TEST_MIN (0x0 ~ 0x12E1FC)
+3C6	UpAE_LED_TEST_MAX	3	0	 LED_TEST_MAX (0x0 ~ 0x12E1FC)
+3C9	UpAE_LED_TEST_RUN	1	0	 Start Test
+3CA	UpAE_LED_AePos_STOP	1	0	 Fix ae position to current position
+3CB	UpAE_LED_LED	3	0	 PWM duty control (0x0 ~ 0x12E1FC)
+3CE	UpAE_LED_AGC	2	0	 Apply AGC value manually (0x0 ~ 0xFFFF)
+3D0	UpAE_LED_HEP_Hz	2	0	 PWM frequency control (0x0 ~ 0xFFFF)
+*	---------------　HV-REVERSE　---------------	1	0	-
+3E8	UpMirror	1	0	 Horizontal Reverse
+3E9	UpFlip	1	0	 Vertical Reverse
+*	---------------　PAR-RESET　---------------	1	0	-
+3FC	UpUsrParRst	1	0	 User Parameter Reset
+3FD	UpUsrDatRst	1	0	 User Data Reset (Gamma, ColorMap)
+*	---------------　ALL　(0x7202)---------------	1	0	-

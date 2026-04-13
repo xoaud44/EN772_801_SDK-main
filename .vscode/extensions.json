@@ -1,0 +1,11 @@
+{
+  "recommendations": [
+    "ms-vscode.cpptools",
+    "ms-vscode.makefile-tools",
+    "twxs.cmake",                    // CMake 쓰면
+    "ms-vscode.hexeditor",           // HEX 메모리 보기
+    "jeff-hykin.better-cpp-syntax",
+    "matepek.vscode-catch2-test-adapter",
+    "ms-vscode.cpptools-extension-pack"
+  ]
+}

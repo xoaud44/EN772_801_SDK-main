@@ -1,0 +1,13 @@
+# Default
+* text=auto
+
+# C/C++ source
+# *.c   text eol=lf
+# *.cpp text eol=lf
+# *.h   text eol=lf
+
+# Binary
+*.bin binary
+*.png binary
+*.jpg binary
+*.zip binary

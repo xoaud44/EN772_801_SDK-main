@@ -1,0 +1,20 @@
+# .editorconfig
+root = true
+
+# ---------- Global ----------
+[*]
+charset = euc-kr
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# ---------- C / C++ ----------
+[*.{c,cpp,h}]
+charset = euc-kr
+indent_style = tab
+indent_size = 4
+tab_width = 4
+
+# ---------- Markdown ----------
+[*.md]
+trim_trailing_whitespace = false

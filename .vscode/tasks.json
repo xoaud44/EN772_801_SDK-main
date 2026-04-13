@@ -1,0 +1,73 @@
+{
+    // See https://go.microsoft.com/fwlink/?LinkId=733558
+    // for the documentation about the tasks.json format
+    "version": "2.0.0",
+    "tasks": [
+        {
+        "label": "Build Lib Batch",
+        "type": "shell",
+        "command": "cmd",
+        "args": ["/c", "${workspaceFolder}\\Src_lib\\Build.bat"],
+        "options": {
+                "cwd": "${workspaceFolder}\\Src_lib"
+        },
+        "problemMatcher": []
+        },
+        {
+        "label": "Build Batch",
+        "type": "shell",
+        "command": "cmd",
+        "args": ["/c", "${workspaceFolder}\\_Prj\\Build.bat"],
+        "options": {
+                "cwd": "${workspaceFolder}\\_Prj"
+        },
+        "problemMatcher": []
+        }
+        // ,
+      //   {
+      //   "label": "make",
+      //   "type": "shell",
+      //   "command": "make",
+      //   "options": {
+      //     "shell": {
+      //       "executable": "powershell.exe",
+      //       "args": [
+      //         "-NoProfile",
+      //         "-ExecutionPolicy",
+      //         "Bypass",
+      //         "-Command"
+      //       ]
+      //     },
+      //     "env": {
+      //       "GCCDIR": "C:/eyenix/or32"
+      //     }
+      //   },
+      //   "problemMatcher": "$gcc",
+      //   "group": {
+      //     "kind": "build",
+      //     "isDefault": true
+      //   }
+      // },
+      // {
+      //   "label": "make clean",
+      //   "type": "shell",
+      //   "command": "make clean",
+      //   "options": {
+      //     "shell": {
+      //       "executable": "powershell.exe",
+      //       "args": [
+      //         "-NoProfile",
+      //         "-ExecutionPolicy",
+      //         "Bypass",
+      //         "-Command"
+      //       ]
+      //     },
+      //     "env": {
+      //       "GCCDIR": "C:/eyenix/or32"
+      //     }
+      //   },
+      //   "problemMatcher": "$gcc"
+      // }
+    ]
+}
+
